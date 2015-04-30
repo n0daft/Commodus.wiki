@@ -45,11 +45,12 @@ Inline comments should in general be kept short. The most important part however
 
  */
 ```
+If inline comments are only written with single-line comments, this problem is avoided.
 For more information see [Using the Right Comment in Java](http://javadude.com/articles/comments.html)
 
 ###Multi-line Comments
 Multi-line comments should be created by using the standard java multi-line comment syntax /* */.
-he Comment should start with a capital letter and end with a dot. See example below.
+As mentioned above, they should only be used to comment out code.
 
 ###Single-line Comments
 Single-line comments should be created by using the standard java single-line comment syntax //.
