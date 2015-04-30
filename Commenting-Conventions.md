@@ -1,4 +1,3 @@
-#Commenting Conventions
 Comments are important. They explain complicated code and make it more understandable. Of course there has to be an adequate amount of comments. However the right amount of comments is nothing one can just fix. Common sense is required.
 
 ##Java Doc
