@@ -45,7 +45,7 @@ public static int getCorpusSize() {
 
 Recognize the above code? If you have worked with MySQL and Java before you most certainly do. The ugly part is the closing of the resultset, the statement and the connection. However, it's really important that this is done in order to avoid any resource leaks. Now what can be done with that rather formidable code?
 
-Try-with-resources statement to the help!
+### Try-with-resources statement to the help!
 
 The try-with-resource statement was introduced in Java 7 and allows us to define one or more resources within a try statement. Resources in such a try statement will automatically get closed if the try block is finished or an Exception is thrown. Below example shows the previous code snippet with the usage of the try-with statement.
 
