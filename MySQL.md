@@ -85,4 +85,4 @@ public static int getCorpusSize() {
 	return result;
 }
 ```
-The above example is the same as before with a small change; the PreparedStatement gets created by a chained method call. The Connection is no more defined as a local variable which leads to fact that the resource Connection will not get closed. Neither when the try block finishes normally nor when a exception is thrown, wich in my case caused a TooManyConnectionsException. So remember: declare each ressource a local variable.
+The above example is the same as before with a small change; the PreparedStatement gets created by a chained method call. The Connection is no more defined as a local variable which leads to fact that the resource Connection will not get closed. Neither when the try block finishes normally nor when an exception is thrown, wich in my case caused a TooManyConnectionsException. So remember: declare each ressource a local variable.
