@@ -66,6 +66,7 @@ public static int getCorpusSize() {
 }
 ```
 
+As you might noticed the three resources (Connection, PreparedStatement and Resultset) are defined after the try in brackets (). Each ressource needs 
 
 
 For all these reasons I recommend to use the try-with-resource statement.
