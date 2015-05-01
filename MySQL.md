@@ -66,7 +66,23 @@ public static int getCorpusSize() {
 }
 ```
 
-As you might noticed the three resources (Connection, PreparedStatement and Resultset) are defined after the try in brackets (). Each ressource needs 
+As you might noticed the three resources (Connection, PreparedStatement and Resultset) are defined after the try in brackets (). Each ressource needs to be separated with a semicolon. After that they can be used within the try block as shown in the example. Pretty neat. However, the try-with statement from Java comes with a flaw which is small yet can cause great headaches:
 
+Each ressource needs to be declared as a local variable. Even if they don't get used in the try block, which is why it is not as beautiful as in C# where this is not required. So what about the headache? Let me show you:
 
-For all these reasons I recommend to use the try-with-resource statement.
+```
+public static int getCorpusSize() {
+	int result = -1;
+
+	String query = "SELECT size FROM " + corpusSizeTable;
+	try (PreparedStatement statement = DbConnection.getConnection().prepareStatement(query);
+			ResultSet resultSet = statement.executeQuery();) {
+
+		result = resultSet.next() ? resultSet.getInt("size") : -1;
+	} catch (SQLException e) {
+		LOGGER.error("Exception while trying to get corpus size.", e);
+	}
+	return result;
+}
+```
+The above example is the same as before with a small change; the PreparedStatement gets created by a chained method call. The Connection is no more defined as a local variable which leads to fact that the resource Connection will not get closed. Neither when the try block finishes normally nor when a exception is thrown, wich in my case caused a TooManyConnectionsException. So remember: declare each ressource a local variable.
